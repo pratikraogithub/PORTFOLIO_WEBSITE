@@ -1,53 +1,139 @@
 import React from "react";
 import { Container, Row, Col, Card, Badge } from "react-bootstrap";
+import {
+    FaPython,
+    FaReact,
+    FaHtml5,
+    FaCss3Alt,
+    FaGitAlt,
+    FaGithub,
+    FaDocker
+} from "react-icons/fa";
+
+import {
+    FaServer,
+    FaLaptopCode,
+    FaDatabase,
+    FaBrain,
+    FaWrench
+} from "react-icons/fa6";
+
+import {
+    SiDjango,
+    SiFlask,
+    SiFastapi,
+    SiJavascript,
+    SiBootstrap,
+    SiPostgresql,
+    SiMysql,
+    SiSqlite,
+    SiLangchain,
+    SiPandas,
+    SiNumpy,
+    SiScikitlearn,
+    SiRedis,
+    SiPostman,
+} from "react-icons/si";
+
+import { VscCode } from "react-icons/vsc";
+
+import "../styles/Skills.css";
 
 function Skills() {
     const skillCategories = [
         {
-            title: "Backend",
-            skills: ["Python", "Django", "Django REST Framework", "Flask", "FastAPI"],
+            title: "Backend Development",
+            icon: <FaServer className="me-2 text-primary" />,
+            skills: [
+                { name: "Python", icon: <FaPython /> },
+                { name: "Django", icon: <SiDjango /> },
+                { name: "Django REST Framework", icon: <SiDjango /> },
+                { name: "Flask", icon: <SiFlask /> },
+                { name: "FastAPI", icon: <SiFastapi /> },
+            ],
         },
         {
-            title: "Frontend",
-            skills: ["React", "JavaScript", "HTML", "CSS", "Bootstrap"],
+            title: "Frontend Development",
+            icon: <FaLaptopCode className="me-2 text-primary" />,
+            skills: [
+                { name: "React", icon: <FaReact /> },
+                { name: "JavaScript", icon: <SiJavascript /> },
+                { name: "HTML5", icon: <FaHtml5 /> },
+                { name: "CSS3", icon: <FaCss3Alt /> },
+                { name: "Bootstrap", icon: <SiBootstrap /> },
+            ],
         },
         {
-            title: "Database",
-            skills: ["PostgreSQL", "SQLite", "MySQL"],
+            title: "Databases",
+            icon: <FaDatabase className="me-2 text-primary" />,
+            skills: [
+                { name: "PostgreSQL", icon: <SiPostgresql /> },
+                { name: "MySQL", icon: <SiMysql /> },
+                { name: "SQLite", icon: <SiSqlite /> },
+            ],
         },
         {
-            title: "AI / ML",
-            skills: ["Pandas", "NumPy", "Scikit-Learn", "LangChain", "LangGraph", "ChromaDB", "Vector Store", "Retrieval Augmented Generation(RAG)"],
+            title: "AI / Machine Learning",
+            icon: <FaBrain className="me-2 text-primary" />,
+            skills: [
+                { name: "LangChain", icon: <SiLangchain /> },
+                { name: "LangGraph", icon: <SiLangchain /> },
+                { name: "RAG", icon: <FaBrain /> },
+                { name: "ChromaDB", icon: <FaDatabase /> },
+                { name: "Vector Stores", icon: <FaDatabase /> },
+                { name: "Pandas", icon: <SiPandas /> },
+                { name: "NumPy", icon: <SiNumpy /> },
+                { name: "Scikit-learn", icon: <SiScikitlearn /> },
+            ],
         },
         {
-            title: "Tools",
-            skills: ["Git", "GitHub", "Postman", "VS Code", "Docker", "Redis"],
+            title: "Tools & Technologies",
+            icon: <FaWrench className="me-2 text-primary" />,
+            skills: [
+                { name: "Git", icon: <FaGitAlt /> },
+                { name: "GitHub", icon: <FaGithub /> },
+                { name: "Docker", icon: <FaDocker /> },
+                { name: "Redis", icon: <SiRedis /> },
+                { name: "Postman", icon: <SiPostman /> },
+                { name: "VS Code", icon: <VscCode /> },
+            ],
         },
     ];
+
+    // Technologies you want to highlight
+    const coreSkills = ["React", "Python", "Django", "Django REST Framework"];
 
     return (
         <section id="skills" className="py-5 bg-light w-100">
             <Container>
-                <h2 className="text-center mb-5">Skills</h2>
+                <h2 className="text-center fw-bold mb-2">Technical Skills</h2>
 
-                <Row>
+                <p className="text-center text-muted mb-5">
+                    Technologies and tools I use to build scalable web applications and AI-powered solutions.
+                </p>
+
+                <Row className="g-4">
                     {skillCategories.map((category, index) => (
-                        <Col md={6} lg={4} key={index} className="mb-4">
-                            <Card className="shadow-sm h-100">
+                        <Col md={6} lg={4} key={index}>
+                            <Card className="h-100 shadow-sm border-0 skill-card">
                                 <Card.Body>
-                                    <Card.Title className="mb-3">
+                                    <Card.Title className="fw-semibold mb-3">
+                                        {category.icon}
                                         {category.title}
                                     </Card.Title>
 
-                                    {category.skills.map((skill, skillIndex) => (
-                                        <Badge
-                                            bg="primary"
-                                            key={skillIndex}
-                                            className="me-2 mb-2 p-2"
-                                        >
-                                            {skill}
-                                        </Badge>
-                                    ))}
+                                    <div>
+                                        {category.skills.map((skill, skillIndex) => (
+                                            <Badge
+                                                key={skillIndex}
+                                                bg={coreSkills.includes(skill.name) ? "primary" : "secondary"}
+                                                className="me-2 mb-2 px-3 py-2 d-inline-flex align-items-center gap-2"
+                                            >
+                                                {skill.icon}
+                                                {skill.name}
+                                            </Badge>
+                                        ))}
+                                    </div>
                                 </Card.Body>
                             </Card>
                         </Col>

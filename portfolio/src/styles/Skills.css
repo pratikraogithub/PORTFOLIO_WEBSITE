@@ -1,0 +1,55 @@
+.skill-card {
+    transition: all 0.3s ease;
+    border-radius: 12px;
+    overflow: hidden;
+    /* Prevents content from overflowing rounded corners */
+}
+
+.skill-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* More specific selector for badges */
+.skill-card .badge {
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: inline-flex !important;
+    /* Ensures icon + text alignment */
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 20px;
+    /* Optional: makes badges more pill-shaped */
+    padding: 0.5rem 0.9rem;
+    /* Slightly better padding */
+}
+
+.skill-card .card-title {
+    display: flex;
+    align-items: center;
+    font-size: 1.1rem;
+    gap: 0.5rem;
+    /* Adds consistent spacing between icon and title */
+}
+
+/* Optional: Add a subtle background pattern or gradient on hover */
+.skill-card:hover .card-body {
+    background: linear-gradient(135deg, rgba(13, 110, 253, 0.03), rgba(13, 110, 253, 0.08));
+    border-radius: 12px;
+}
+
+/* Optional: Make primary badges more vibrant */
+.skill-card .badge.bg-primary {
+    background-color: #0d6efd !important;
+    box-shadow: 0 2px 8px rgba(13, 110, 253, 0.3);
+}
+
+.skill-card .badge.bg-secondary {
+    background-color: #6c757d !important;
+}
+
+/* Optional: Add hover effect on individual badges */
+.skill-card .badge:hover {
+    transform: scale(1.05);
+    transition: transform 0.2s ease;
+}
