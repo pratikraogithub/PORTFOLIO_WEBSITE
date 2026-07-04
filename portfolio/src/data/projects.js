@@ -5,7 +5,7 @@ export const projects = [
             "Full-stack inventory management application for managing products, suppliers, and stock levels.",
         tech: ["React", "Django", "DRF", "SQLite"],
         github: "https://github.com/your-github/inventory-management",
-        demo: "#",
+        demo: "https://inventory-management-system-rho-seven.vercel.app",
         image: "/images/inventory.jpeg",
     },
     {
@@ -14,7 +14,7 @@ export const projects = [
             "Track income, expenses, and financial goals with filtering and analytics.",
         tech: ["React", "Django", "DRF"],
         github: "https://github.com/pratikraogithub/AI_Powered_Personal_finance_tracker",
-        demo: "#",
+        demo: "https://finance-tracker-frontend-theta-three.vercel.app/",
         image: "/images/finance.jpeg",
     },
     {

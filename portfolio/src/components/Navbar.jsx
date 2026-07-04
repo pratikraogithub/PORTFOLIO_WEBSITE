@@ -5,7 +5,7 @@ function Navbar() {
     return (
         <BsNavbar bg="dark" variant="dark" expand="lg" sticky="top" className="w-100">
             <Container fluid>
-                <BsNavbar.Brand href="#home">My Portfolio</BsNavbar.Brand>
+                <BsNavbar.Brand href="#home">Portfolio For Pratik Rao</BsNavbar.Brand>
                 <BsNavbar.Toggle aria-controls="basic-navbar-nav" />
                 <BsNavbar.Collapse id="basic-navbar-nav">
                     <Nav className="ms-auto">
