@@ -64,13 +64,13 @@ function Contact() {
                 >
                     {status === "success" && (
                         <Alert variant="success">
-                            Message sent successfully!
+                            Thank you for reaching out! I'll get back to you as soon as possible.
                         </Alert>
                     )}
 
                     {status === "error" && (
                         <Alert variant="danger">
-                            Something went wrong. Try again.
+                            Unable to send your message. Please try again later or contact me directly via email.
                         </Alert>
                     )}
 
