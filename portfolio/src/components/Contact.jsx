@@ -1,6 +1,9 @@
 import React, { useState } from "react";
-import { Container, Form, Button, Alert } from "react-bootstrap";
+import { Container, Form, Button, Alert, Card } from "react-bootstrap";
 import emailjs from "@emailjs/browser";
+import { motion } from "framer-motion";
+
+const MotionCard = motion(Card);
 
 function Contact() {
     const [formData, setFormData] = useState({
@@ -9,7 +12,7 @@ function Contact() {
         message: "",
     });
 
-    const [status, setStatus] = useState(null); // success / error
+    const [status, setStatus] = useState(null);
     const [loading, setLoading] = useState(false);
 
     const handleChange = (e) => {
@@ -21,29 +24,23 @@ function Contact() {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-
         setLoading(true);
         setStatus(null);
 
         try {
             await emailjs.send(
-                "service_pnst9mp", // service id emailjs
-                "template_cxesk2a", // template key
+                "service_pnst9mp",
+                "template_cxesk2a",
                 {
                     from_name: formData.name,
                     from_email: formData.email,
                     message: formData.message,
                 },
-                "mpnhC2iStga1d0jFb" //public key
+                "mpnhC2iStga1d0jFb"
             );
 
             setStatus("success");
-
-            setFormData({
-                name: "",
-                email: "",
-                message: "",
-            });
+            setFormData({ name: "", email: "", message: "" });
 
         } catch (error) {
             setStatus("error");
@@ -53,70 +50,86 @@ function Contact() {
     };
 
     return (
-        <section id="contact" className="py-5 w-100 bg-light">
+        <section id="contact" className="py-5 bg-light w-100">
             <Container>
-                <h2 className="text-center mb-4">Contact Me</h2>
 
-                <Form
-                    onSubmit={handleSubmit}
-                    className="mx-auto"
-                    style={{ maxWidth: "600px" }}
-                >
-                    {status === "success" && (
-                        <Alert variant="success">
-                            Thank you for reaching out! I'll get back to you as soon as possible.
-                        </Alert>
-                    )}
+                <h2 className="text-center fw-bold mb-5">
+                    Contact Me
+                </h2>
 
-                    {status === "error" && (
-                        <Alert variant="danger">
-                            Unable to send your message. Please try again later or contact me directly via email.
-                        </Alert>
-                    )}
+                <div className="d-flex justify-content-center">
 
-                    <Form.Group className="mb-3">
-                        <Form.Control
-                            type="text"
-                            placeholder="Your Name"
-                            name="name"
-                            value={formData.name}
-                            onChange={handleChange}
-                            required
-                        />
-                    </Form.Group>
-
-                    <Form.Group className="mb-3">
-                        <Form.Control
-                            type="email"
-                            placeholder="Your Email"
-                            name="email"
-                            value={formData.email}
-                            onChange={handleChange}
-                            required
-                        />
-                    </Form.Group>
-
-                    <Form.Group className="mb-3">
-                        <Form.Control
-                            as="textarea"
-                            rows={5}
-                            placeholder="Your Message"
-                            name="message"
-                            value={formData.message}
-                            onChange={handleChange}
-                            required
-                        />
-                    </Form.Group>
-
-                    <Button
-                        type="submit"
-                        variant="primary"
-                        disabled={loading}
-                        className="w-100"
+                    <MotionCard
+                        className="shadow-sm border-0 p-4 w-100"
+                        style={{ maxWidth: "600px", borderRadius: "12px" }}
+                        initial={{ opacity: 0, y: 50 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.6 }}
                     >
-                        {loading ? "Sending..." : "Send Message"}
-                    </Button>
-                </Form>
+
+                        {status === "success" && (
+                            <Alert variant="success">
+                                Message sent successfully! I’ll get back to you soon.
+                            </Alert>
+                        )}
+
+                        {status === "error" && (
+                            <Alert variant="danger">
+                                Something went wrong. Please try again later.
+                            </Alert>
+                        )}
+
+                        <Form onSubmit={handleSubmit}>
+
+                            <Form.Group className="mb-3">
+                                <Form.Control
+                                    type="text"
+                                    placeholder="Your Name"
+                                    name="name"
+                                    value={formData.name}
+                                    onChange={handleChange}
+                                    required
+                                />
+                            </Form.Group>
+
+                            <Form.Group className="mb-3">
+                                <Form.Control
+                                    type="email"
+                                    placeholder="Your Email"
+                                    name="email"
+                                    value={formData.email}
+                                    onChange={handleChange}
+                                    required
+                                />
+                            </Form.Group>
+
+                            <Form.Group className="mb-3">
+                                <Form.Control
+                                    as="textarea"
+                                    rows={5}
+                                    placeholder="Your Message"
+                                    name="message"
+                                    value={formData.message}
+                                    onChange={handleChange}
+                                    required
+                                />
+                            </Form.Group>
+
+                            <Button
+                                type="submit"
+                                variant="primary"
+                                className="w-100"
+                                disabled={loading}
+                            >
+                                {loading ? "Sending Message..." : "Send Message"}
+                            </Button>
+
+                        </Form>
+
+                    </MotionCard>
+
+                </div>
             </Container>
         </section>
     );

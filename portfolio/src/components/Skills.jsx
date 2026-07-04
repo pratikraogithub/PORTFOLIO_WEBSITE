@@ -127,7 +127,7 @@ function Skills() {
                                             <Badge
                                                 key={skillIndex}
                                                 bg={coreSkills.includes(skill.name) ? "primary" : "secondary"}
-                                                className="me-2 mb-2 px-3 py-2 d-inline-flex align-items-center gap-2"
+                                                className="me-2 mb-2 px-2 py-1 d-inline-flex align-items-center gap-2"
                                             >
                                                 {skill.icon}
                                                 {skill.name}

@@ -1,50 +1,101 @@
 import React from "react";
-import { Container, Card } from "react-bootstrap";
+import { Container, Card, Badge } from "react-bootstrap";
+import { motion } from "framer-motion";
+
+const MotionCard = motion(Card);
 
 function Experience() {
     const experiences = [
         {
             title: "Full Stack Developer Intern",
-            company: "Yellow Matrix PVT LTD",
-            duration: "Feb 2026 - April 2026",
-            description:
-                "Developed backend APIs and application features for a real-time vehicle tracking platform.	Designed and implemented responsive UI screens for mobile application features. Participated in debugging, testing, and backend optimization activities. Improved API communication efficiency and backend workflows.",
+            company: "Yellow Matrix Pvt Ltd",
+            duration: "Feb 2026 - Apr 2026",
+            points: [
+                "Developed backend APIs for real-time vehicle tracking system",
+                "Built responsive UI screens for mobile application",
+                "Improved API performance and backend workflow efficiency",
+                "Worked on debugging, testing, and optimization"
+            ],
+            tech: ["React", "Django", "REST API"]
         },
         {
             title: "Software Developer Intern",
-            company: "Manasvi Tech Solutions Nashik",
-            duration: "June 2024 - May 2025",
-            description:
-                "Developed scalable backend services and REST APIs using Python and Django. Worked with relational databases for efficient backend data handling. Collaborated with frontend developers for seamless API integration. Wrote reusable and maintainable backend code following software engineering best practices. Debugged and optimized backend systems to improve application performance. Used Git for collaborative development workflows.",
+            company: "Manasvi Tech Solutions, Nashik",
+            duration: "Jun 2024 - May 2025",
+            points: [
+                "Built scalable REST APIs using Django",
+                "Worked with relational databases for efficient data handling",
+                "Collaborated with frontend developers for API integration",
+                "Followed clean code and reusable architecture principles",
+                "Optimized backend performance and fixed production issues"
+            ],
+            tech: ["Python", "Django", "SQL", "Kotlin", "XML", "Git"]
         },
-
     ];
 
     return (
-        <section id="experience" className="py-5 bg-light w-100">
+        <section id="experience" className="py-5 bg-white w-100">
             <Container>
-                <h2 className="text-center mb-5">Experience</h2>
+
+                <h2 className="text-center fw-bold mb-5">
+                    Experience
+                </h2>
 
                 {experiences.map((exp, index) => (
-                    <Card className="mb-4 shadow-sm" key={index}>
+                    <MotionCard
+                        key={index}
+                        className="mb-4 shadow-sm border-0 p-3"
+                        initial={{ opacity: 0, y: 40 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.5, delay: index * 0.2 }}
+                    >
+
                         <Card.Body>
-                            <div className="d-flex justify-content-between flex-wrap">
-                                <div>
-                                    <h5>{exp.title}</h5>
-                                    <p className="mb-1 text-muted">{exp.company}</p>
-                                </div>
+
+                            {/* HEADER */}
+                            <div className="d-flex justify-content-between flex-wrap mb-2">
 
                                 <div>
-                                    <small>{exp.duration}</small>
+                                    <h5 className="fw-bold mb-1">
+                                        {exp.title}
+                                    </h5>
+
+                                    <p className="text-muted mb-0">
+                                        {exp.company}
+                                    </p>
                                 </div>
+
+                                <small className="text-muted">
+                                    {exp.duration}
+                                </small>
+
                             </div>
 
-                            <p className="mt-3 mb-0">
-                                {exp.description}
-                            </p>
+                            {/* BULLETS */}
+                            <ul className="mt-3 text-muted">
+                                {exp.points.map((point, i) => (
+                                    <li key={i}>{point}</li>
+                                ))}
+                            </ul>
+
+                            {/* TECH STACK */}
+                            <div className="mt-3">
+                                {exp.tech.map((t, i) => (
+                                    <Badge
+                                        key={i}
+                                        bg="secondary"
+                                        className="me-2 mb-2 px-2 py-1"
+                                    >
+                                        {t}
+                                    </Badge>
+                                ))}
+                            </div>
+
                         </Card.Body>
-                    </Card>
+                    </MotionCard>
                 ))}
+
             </Container>
         </section>
     );
