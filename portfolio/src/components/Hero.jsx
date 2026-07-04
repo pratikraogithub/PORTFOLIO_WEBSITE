@@ -1,5 +1,8 @@
 import React from "react";
 import { Container, Row, Col, Button, Image } from "react-bootstrap";
+import { TypeAnimation } from "react-type-animation";
+import { FaGithub, FaLinkedin, FaDownload } from "react-icons/fa";
+import "../styles/Hero.css";
 
 function Hero() {
     return (
@@ -9,18 +12,34 @@ function Hero() {
 
                     {/* LEFT CONTENT */}
                     <Col md={6} className="text-center text-md-start">
-                        <h1 className="fw-bold">
+                        <div className="welcome-badge">
+                            👋 Welcome to my Portfolio
+                        </div>
+
+                        <h1 className="display-4 fw-bold mt-3">
                             Hi, I'm <span className="text-primary">Pratik Rao</span>
                         </h1>
 
-                        <h4 className="text-muted mt-3">
-                            Generative AI Developer | Full Stack Developer
-                        </h4>
+                        <TypeAnimation
+                            sequence={[
+                                "Generative AI Developer",
+                                1500,
+                                "Full Stack Developer",
+                                1500,
+                                "Python Developer",
+                                1500,
+                            ]}
+                            wrapper="h4"
+                            speed={50}
+                            repeat={Infinity}
+                            className="text-primary mt-3"
+                        />
 
-                        <p className="mt-3">
-                            I build scalable full-stack web applications using React, Django,
-                            and REST APIs. Passionate about backend systems, data-driven apps,
-                            and AI-powered tools.
+                        <p className="hero-description">
+                            Computer Engineering graduate passionate about building scalable web
+                            applications and AI-powered solutions. I specialize in Python,
+                            Django, React, REST APIs, and Generative AI to create modern,
+                            user-friendly applications.
                         </p>
 
                         <div className="mt-4">
@@ -30,7 +49,8 @@ function Hero() {
                                 href="/resume.pdf"
                                 target="_blank"
                             >
-                                Download Resume
+                                <FaDownload className="me-2" />
+                                Resume
                             </Button>
 
                             <Button
@@ -39,6 +59,7 @@ function Hero() {
                                 href="https://github.com/pratikraogithub"
                                 target="_blank"
                             >
+                                <FaGithub className="me-2" />
                                 GitHub
                             </Button>
 
@@ -48,9 +69,26 @@ function Hero() {
                                 href="https://linkedin.com/in/pratik-rao-771656228"
                                 target="_blank"
                             >
+                                <FaLinkedin className="me-2" />
                                 LinkedIn
                             </Button>
                         </div>
+                        <Row className="mt-5 text-center hero-stats">
+                            <Col xs={4}>
+                                <h3>5+</h3>
+                                <small>Projects</small>
+                            </Col>
+
+                            <Col xs={4}>
+                                <h3>15+</h3>
+                                <small>Technologies</small>
+                            </Col>
+
+                            <Col xs={4}>
+                                <h3>1+</h3>
+                                <small>Years Learning</small>
+                            </Col>
+                        </Row>
                     </Col>
 
                     {/* RIGHT IMAGE */}
@@ -59,12 +97,7 @@ function Hero() {
                             src="/images/profile.png"
                             roundedCircle
                             fluid
-                            style={{
-                                width: "280px",
-                                height: "280px",
-                                objectFit: "cover",
-                                border: "4px solid #0d6efd",
-                            }}
+                            className="profile-image"
                         />
                     </Col>
 
