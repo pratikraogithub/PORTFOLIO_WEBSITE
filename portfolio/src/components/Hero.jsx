@@ -3,6 +3,9 @@ import { Container, Row, Col, Button, Image } from "react-bootstrap";
 import { TypeAnimation } from "react-type-animation";
 import { FaGithub, FaLinkedin, FaDownload } from "react-icons/fa";
 import "../styles/Hero.css";
+import { motion } from "framer-motion";
+
+const MotionCol = motion(Col);
 
 function Hero() {
     return (
@@ -11,7 +14,13 @@ function Hero() {
                 <Row className="align-items-center">
 
                     {/* LEFT CONTENT */}
-                    <Col md={6} className="text-center text-md-start">
+                    <MotionCol
+                        md={6}
+                        className="text-center text-md-start"
+                        initial={{ opacity: 0, x: -50 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 0.8 }}
+                    >
                         <div className="welcome-badge">
                             👋 Welcome to my Portfolio
                         </div>
@@ -89,17 +98,26 @@ function Hero() {
                                 <small>Years Learning</small>
                             </Col>
                         </Row>
-                    </Col>
+                    </MotionCol>
+
 
                     {/* RIGHT IMAGE */}
-                    <Col md={6} className="text-center mt-4 mt-md-0">
+
+                    <MotionCol
+                        md={6}
+                        className="text-center mt-4 mt-md-0"
+                        initial={{ opacity: 0, x: 50 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 0.8, delay: 0.3 }}
+                    >
                         <Image
                             src="/images/profile.png"
                             roundedCircle
                             fluid
                             className="profile-image"
                         />
-                    </Col>
+                    </MotionCol>
+
 
                 </Row>
             </Container>
