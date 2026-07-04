@@ -3,7 +3,7 @@ import { Container, Nav, Navbar as BsNavbar } from "react-bootstrap";
 
 function Navbar() {
     return (
-        <BsNavbar bg="dark" variant="dark" expand="lg" sticky="top" lassName="w-100">
+        <BsNavbar bg="dark" variant="dark" expand="lg" sticky="top" className="w-100">
             <Container fluid>
                 <BsNavbar.Brand href="#home">My Portfolio</BsNavbar.Brand>
                 <BsNavbar.Toggle aria-controls="basic-navbar-nav" />

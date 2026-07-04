@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Container, Form, Button, Alert } from "react-bootstrap";
+import emailjs from "@emailjs/browser";
 
 function Contact() {
     const [formData, setFormData] = useState({
@@ -20,25 +21,30 @@ function Contact() {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+
         setLoading(true);
         setStatus(null);
 
         try {
-            // 🔥 Later this will connect to Django API
-            const response = await fetch("http://localhost:8000/api/contact/", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
+            await emailjs.send(
+                "service_pnst9mp", // service id emailjs
+                "template_cxesk2a", // template key
+                {
+                    from_name: formData.name,
+                    from_email: formData.email,
+                    message: formData.message,
                 },
-                body: JSON.stringify(formData),
+                "mpnhC2iStga1d0jFb" //public key
+            );
+
+            setStatus("success");
+
+            setFormData({
+                name: "",
+                email: "",
+                message: "",
             });
 
-            if (response.ok) {
-                setStatus("success");
-                setFormData({ name: "", email: "", message: "" });
-            } else {
-                setStatus("error");
-            }
         } catch (error) {
             setStatus("error");
         }
