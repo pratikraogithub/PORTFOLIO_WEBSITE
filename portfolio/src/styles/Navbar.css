@@ -12,3 +12,8 @@
 .navbar .nav-link:hover {
     color: #0d6efd !important;
 }
+
+section {
+    scroll-margin-top: 70px;
+    /* match your navbar's actual height */
+}
