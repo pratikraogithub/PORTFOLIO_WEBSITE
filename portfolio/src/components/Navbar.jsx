@@ -12,15 +12,14 @@ function Navbar() {
 
         const observer = new IntersectionObserver(
             (entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        setActiveSection(entry.target.id);
-                    }
-                });
+                const visible = entries
+                    .filter((e) => e.isIntersecting)
+                    .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+                if (visible.length > 0) {
+                    setActiveSection(visible[0].target.id);
+                }
             },
-            {
-                threshold: 0.6,
-            }
+            { threshold: [0.2, 0.4, 0.6] } // multiple thresholds = smoother tracking
         );
 
         sections.forEach((section) => observer.observe(section));
