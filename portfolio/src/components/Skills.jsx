@@ -43,7 +43,7 @@ function Skills() {
     const skillCategories = [
         {
             title: "Backend Development",
-            icon: <FaServer className="me-2 text-primary" />,
+            icon: <FaServer />,
             skills: [
                 { name: "Python", icon: <FaPython /> },
                 { name: "Django", icon: <SiDjango /> },
@@ -54,7 +54,7 @@ function Skills() {
         },
         {
             title: "Frontend Development",
-            icon: <FaLaptopCode className="me-2 text-primary" />,
+            icon: <FaLaptopCode />,
             skills: [
                 { name: "React", icon: <FaReact /> },
                 { name: "JavaScript", icon: <SiJavascript /> },
@@ -65,7 +65,7 @@ function Skills() {
         },
         {
             title: "Databases",
-            icon: <FaDatabase className="me-2 text-primary" />,
+            icon: <FaDatabase />,
             skills: [
                 { name: "PostgreSQL", icon: <SiPostgresql /> },
                 { name: "MySQL", icon: <SiMysql /> },
@@ -74,7 +74,7 @@ function Skills() {
         },
         {
             title: "AI / Machine Learning",
-            icon: <FaBrain className="me-2 text-primary" />,
+            icon: <FaBrain />,
             skills: [
                 { name: "LangChain", icon: <SiLangchain /> },
                 { name: "LangGraph", icon: <SiLangchain /> },
@@ -88,7 +88,7 @@ function Skills() {
         },
         {
             title: "Tools & Technologies",
-            icon: <FaWrench className="me-2 text-primary" />,
+            icon: <FaWrench />,
             skills: [
                 { name: "Git", icon: <FaGitAlt /> },
                 { name: "GitHub", icon: <FaGithub /> },
@@ -104,30 +104,34 @@ function Skills() {
     const coreSkills = ["React", "Python", "Django", "Django REST Framework"];
 
     return (
-        <section id="skills" className="py-5 bg-light w-100">
+        <section id="skills" className="skills-section w-100">
             <Container>
-                <h2 className="text-center fw-bold mb-2">Technical Skills</h2>
+                <div className="section-heading-wrap">
+                    <h2 className="section-title">Technical Skills</h2>
+                    <div className="section-divider" />
+                    <p className="section-subtitle">
+                        Technologies and tools I use to build scalable web applications and AI-powered solutions.
+                    </p>
+                </div>
 
-                <p className="text-center text-muted mb-5">
-                    Technologies and tools I use to build scalable web applications and AI-powered solutions.
-                </p>
-
-                <Row className="g-4">
+                <Row className="g-4 mt-2">
                     {skillCategories.map((category, index) => (
                         <Col md={6} lg={4} key={index}>
-                            <Card className="h-100 shadow-sm border-0 skill-card">
+                            <Card className="skill-card h-100">
                                 <Card.Body>
-                                    <Card.Title className="fw-semibold mb-3">
-                                        {category.icon}
-                                        {category.title}
-                                    </Card.Title>
+                                    <div className="skill-card-header">
+                                        <div className="skill-card-icon">{category.icon}</div>
+                                        <Card.Title className="skill-card-title mb-0">
+                                            {category.title}
+                                        </Card.Title>
+                                    </div>
 
-                                    <div>
+                                    <div className="skill-badge-wrap">
                                         {category.skills.map((skill, skillIndex) => (
                                             <Badge
                                                 key={skillIndex}
-                                                bg={coreSkills.includes(skill.name) ? "primary" : "secondary"}
-                                                className="me-2 mb-2 px-2 py-1 d-inline-flex align-items-center gap-2"
+                                                className={`skill-tech-badge ${coreSkills.includes(skill.name) ? "core-skill" : ""
+                                                    }`}
                                             >
                                                 {skill.icon}
                                                 {skill.name}

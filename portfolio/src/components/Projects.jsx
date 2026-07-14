@@ -2,22 +2,24 @@ import React from "react";
 import { Container, Row, Col, Card, Button, Badge } from "react-bootstrap";
 import { projects } from "../data/projects";
 import { motion } from "framer-motion";
-import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
+import { FaGithub, FaExternalLinkAlt, FaStar } from "react-icons/fa";
 import "../styles/Projects.css";
 
 const MotionCol = motion(Col);
 
 function Projects() {
     return (
-        <section id="projects" className="py-5 bg-light w-100">
+        <section id="projects" className="projects-section w-100">
             <Container>
+                <div className="section-heading-wrap">
+                    <h2 className="section-title">Projects</h2>
+                    <div className="section-divider" />
+                    <p className="section-subtitle">
+                        A selection of things I've built — from backend APIs to full AI-powered applications.
+                    </p>
+                </div>
 
-                <h2 className="text-center fw-bold mb-5">
-                    Projects
-                </h2>
-
-                <Row className="g-4">
-
+                <Row className="g-4 mt-2">
                     {projects.map((project, index) => (
                         <MotionCol
                             lg={4}
@@ -31,38 +33,52 @@ function Projects() {
                                 delay: index * 0.15,
                             }}
                         >
-                            <Card className="h-100 shadow-sm border-0 project-card">
+                            <Card
+                                className={`project-card h-100 ${project.featured ? "project-card-featured" : ""
+                                    }`}
+                            >
+                                {project.featured && (
+                                    <div className="featured-ribbon">
+                                        <FaStar className="me-1" />
+                                        Featured
+                                    </div>
+                                )}
 
                                 {/* IMAGE */}
-                                <Card.Img
-                                    variant="top"
-                                    src={project.image}
-                                    style={{
-                                        height: "200px",
-                                        objectFit: "cover",
-                                    }}
-                                />
+                                <div className="project-image-wrap">
+                                    <Card.Img
+                                        variant="top"
+                                        src={project.image}
+                                        className="project-image"
+                                    />
+                                    <div className="project-image-overlay">
+                                        <Button
+                                            className="btn-project btn-project-outline"
+                                            href={project.demo}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                        >
+                                            <FaExternalLinkAlt className="me-2" />
+                                            View Live
+                                        </Button>
+                                    </div>
+                                </div>
 
                                 <Card.Body className="d-flex flex-column">
-
                                     {/* TITLE */}
-                                    <Card.Title className="fw-bold">
+                                    <Card.Title className="project-title">
                                         {project.title}
                                     </Card.Title>
 
                                     {/* DESCRIPTION */}
-                                    <Card.Text className="text-muted">
+                                    <Card.Text className="text-muted project-description">
                                         {project.description}
                                     </Card.Text>
 
                                     {/* TECH STACK */}
-                                    <div className="mb-3">
+                                    <div className="mb-3 project-tech-wrap">
                                         {project.tech.map((tech, techIndex) => (
-                                            <Badge
-                                                bg="secondary"
-                                                className="me-2 mb-2 px-2 py-1"
-                                                key={techIndex}
-                                            >
+                                            <Badge className="project-tech-badge" key={techIndex}>
                                                 {tech}
                                             </Badge>
                                         ))}
@@ -70,9 +86,8 @@ function Projects() {
 
                                     {/* BUTTONS */}
                                     <div className="mt-auto d-flex gap-2">
-
                                         <Button
-                                            variant="dark"
+                                            className="btn-project btn-project-dark"
                                             href={project.github}
                                             target="_blank"
                                             rel="noopener noreferrer"
@@ -82,7 +97,7 @@ function Projects() {
                                         </Button>
 
                                         <Button
-                                            variant="primary"
+                                            className="btn-project btn-project-primary"
                                             href={project.demo}
                                             target="_blank"
                                             rel="noopener noreferrer"
@@ -90,14 +105,11 @@ function Projects() {
                                             <FaExternalLinkAlt className="me-2" />
                                             Live
                                         </Button>
-
                                     </div>
-
                                 </Card.Body>
                             </Card>
                         </MotionCol>
                     ))}
-
                 </Row>
             </Container>
         </section>

@@ -1,19 +1,87 @@
+.custom-navbar {
+    background: rgba(15, 17, 21, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    transition: background 0.3s ease, box-shadow 0.3s ease, padding 0.3s ease;
+    padding: 0.85rem 0;
+}
+
+.custom-navbar.navbar-scrolled {
+    background: rgba(12, 13, 16, 0.95);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    padding: 0.55rem 0;
+}
+
+.brand-text {
+    color: #f5f5f7 !important;
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+}
+
+.nav-item-custom {
+    position: relative;
+    color: #cfd2d8 !important;
+    font-weight: 500;
+    font-size: 0.95rem;
+    margin: 0 0.35rem;
+    padding: 0.5rem 0.2rem !important;
+    transition: color 0.25s ease;
+}
+
+.nav-item-custom::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: #0d6efd;
+    transition: width 0.25s ease;
+}
+
+.nav-item-custom:hover {
+    color: #ffffff !important;
+}
+
+.nav-item-custom:hover::after {
+    width: 100%;
+}
+
 .active-link {
-    color: #0d6efd !important;
+    color: #ffffff !important;
     font-weight: 600;
-    border-bottom: 2px solid #0d6efd;
-    transition: all 0.2s ease;
 }
 
-.navbar .nav-link {
-    transition: all 0.2s ease;
-}
-
-.navbar .nav-link:hover {
-    color: #0d6efd !important;
+.active-link::after {
+    width: 100%;
 }
 
 section {
-    scroll-margin-top: 70px;
-    /* match your navbar's actual height */
+    scroll-margin-top: 80px;
+}
+
+/* Mobile menu styling */
+@media (max-width: 991px) {
+    .navbar-collapse {
+        background: rgba(15, 17, 21, 0.98);
+        margin-top: 0.75rem;
+        padding: 1rem 1.25rem;
+        border-radius: 10px;
+    }
+
+    .nav-item-custom {
+        margin: 0.25rem 0;
+        padding: 0.6rem 0 !important;
+    }
+
+    .nav-item-custom::after {
+        display: none;
+    }
+
+    .active-link {
+        color: #0d6efd !important;
+    }
 }

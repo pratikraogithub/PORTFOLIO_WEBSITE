@@ -2,105 +2,94 @@ import React, { useEffect, useState } from "react";
 import { Container, Nav, Navbar as BsNavbar } from "react-bootstrap";
 import "../styles/Navbar.css";
 
+const NAV_ITEMS = [
+    { id: "home", label: "Home" },
+    { id: "about", label: "About" },
+    { id: "skills", label: "Skills" },
+    { id: "projects", label: "Projects" },
+    { id: "experience", label: "Experience" },
+    { id: "contact", label: "Contact" },
+];
 
 function Navbar() {
-
     const [activeSection, setActiveSection] = useState("home");
+    const [expanded, setExpanded] = useState(false);
+    const [scrolled, setScrolled] = useState(false);
 
+    // Active section tracking — fixed to use a centered "detection line"
+    // instead of comparing intersection ratios, which was misfiring
+    // whenever two sections were partially visible at once.
     useEffect(() => {
         const sections = document.querySelectorAll("section");
 
         const observer = new IntersectionObserver(
             (entries) => {
-                const visible = entries
-                    .filter((e) => e.isIntersecting)
-                    .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-                if (visible.length > 0) {
-                    setActiveSection(visible[0].target.id);
-                }
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        setActiveSection(entry.target.id);
+                    }
+                });
             },
-            { threshold: [0.2, 0.4, 0.6] } // multiple thresholds = smoother tracking
+            {
+                threshold: 0,
+                rootMargin: "-45% 0px -45% 0px", // thin horizontal band at viewport center
+            }
         );
 
         sections.forEach((section) => observer.observe(section));
-
         return () => observer.disconnect();
     }, []);
 
+    // Navbar background changes after scrolling past hero
+    useEffect(() => {
+        const onScroll = () => setScrolled(window.scrollY > 40);
+        window.addEventListener("scroll", onScroll);
+        return () => window.removeEventListener("scroll", onScroll);
+    }, []);
+
     const scrollToSection = (id) => {
-        document.getElementById(id)?.scrollIntoView({
-            behavior: "smooth",
-        });
+        document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+        setExpanded(false); // auto-close mobile menu after navigating
     };
 
     return (
         <BsNavbar
-            bg="dark"
-            variant="dark"
             expand="lg"
             sticky="top"
-            className="w-100 shadow-sm"
+            expanded={expanded}
+            onToggle={setExpanded}
+            className={`custom-navbar ${scrolled ? "navbar-scrolled" : ""}`}
         >
-            <Container fluid>
-
-                {/* BRAND */}
+            <Container fluid className="px-3 px-lg-4">
                 <BsNavbar.Brand
                     onClick={() => scrollToSection("home")}
-                    style={{ cursor: "pointer" }}
+                    className="brand-text"
+                    role="button"
                 >
-                    Portfolio For Pratik Rao
+                    Pratik Rao
                 </BsNavbar.Brand>
 
-                <BsNavbar.Toggle />
+                <BsNavbar.Toggle aria-controls="main-navbar-nav" />
 
-                <BsNavbar.Collapse>
-                    <Nav className="ms-auto">
-
-                        <Nav.Link
-                            onClick={() => scrollToSection("home")}
-                            className={activeSection === "home" ? "active-link" : ""}
-                        >
-                            Home
-                        </Nav.Link>
-
-                        <Nav.Link
-                            onClick={() => scrollToSection("about")}
-                            className={activeSection === "about" ? "active-link" : ""}
-                        >
-                            About
-                        </Nav.Link>
-
-                        <Nav.Link
-                            onClick={() => scrollToSection("skills")}
-                            className={activeSection === "skills" ? "active-link" : ""}
-                        >
-                            Skills
-                        </Nav.Link>
-
-                        <Nav.Link
-                            onClick={() => scrollToSection("projects")}
-                            className={activeSection === "projects" ? "active-link" : ""}
-                        >
-                            Projects
-                        </Nav.Link>
-
-                        <Nav.Link
-                            onClick={() => scrollToSection("experience")}
-                            className={activeSection === "experience" ? "active-link" : ""}
-                        >
-                            Experience
-                        </Nav.Link>
-
-                        <Nav.Link
-                            onClick={() => scrollToSection("contact")}
-                            className={activeSection === "contact" ? "active-link" : ""}
-                        >
-                            Contact
-                        </Nav.Link>
-
+                <BsNavbar.Collapse id="main-navbar-nav">
+                    <Nav className="ms-auto align-items-lg-center">
+                        {NAV_ITEMS.map(({ id, label }) => (
+                            <Nav.Link
+                                key={id}
+                                href={`#${id}`}
+                                onClick={(e) => {
+                                    e.preventDefault();
+                                    scrollToSection(id);
+                                }}
+                                aria-current={activeSection === id ? "page" : undefined}
+                                className={`nav-item-custom ${activeSection === id ? "active-link" : ""
+                                    }`}
+                            >
+                                {label}
+                            </Nav.Link>
+                        ))}
                     </Nav>
                 </BsNavbar.Collapse>
-
             </Container>
         </BsNavbar>
     );

@@ -1,0 +1,155 @@
+.experience-section {
+    padding: 5.5rem 0;
+    background: #ffffff;
+}
+
+.section-heading-wrap {
+    text-align: center;
+}
+
+.section-title {
+    font-weight: 800;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    color: #14161a;
+    letter-spacing: -0.5px;
+    margin-bottom: 0.6rem;
+}
+
+.section-divider {
+    width: 70px;
+    height: 4px;
+    margin: 0 auto;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #0d6efd, #6f42c1);
+}
+
+/* Timeline layout */
+.timeline {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.timeline-item {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.timeline-marker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    padding-top: 0.6rem;
+}
+
+.timeline-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0d6efd, #6f42c1);
+    box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.15);
+    flex-shrink: 0;
+}
+
+.timeline-line {
+    width: 2px;
+    flex-grow: 1;
+    background: linear-gradient(180deg, rgba(13, 110, 253, 0.3), rgba(111, 66, 193, 0.05));
+    margin-top: 4px;
+}
+
+.timeline-card {
+    border: none;
+    border-radius: 16px;
+    background: #fbfcff;
+    box-shadow: 0 8px 26px rgba(20, 22, 26, 0.06);
+    padding: 0.5rem;
+    margin-bottom: 2.5rem;
+    width: 100%;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.timeline-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 36px rgba(20, 22, 26, 0.1);
+}
+
+.timeline-header {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.timeline-title {
+    font-weight: 700;
+    color: #14161a;
+    margin-bottom: 0.2rem;
+}
+
+.timeline-company {
+    color: #0d6efd;
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 0;
+}
+
+.timeline-duration {
+    color: #6b7280;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: #f0f2f7;
+    padding: 0.3rem 0.75rem;
+    border-radius: 30px;
+    height: fit-content;
+    white-space: nowrap;
+}
+
+.timeline-points {
+    margin-top: 0.5rem;
+    color: #555;
+    padding-left: 1.1rem;
+}
+
+.timeline-points li {
+    margin-bottom: 0.5rem;
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+.timeline-tech-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 1rem;
+}
+
+.timeline-tech-badge {
+    background: #eef2ff !important;
+    color: #0d6efd !important;
+    font-weight: 600;
+    font-size: 0.78rem;
+    padding: 0.4rem 0.75rem;
+    border-radius: 30px;
+}
+
+/* Mobile: collapse marker to a simple left border instead */
+@media (max-width: 575px) {
+    .timeline-marker {
+        display: none;
+    }
+
+    .timeline-item {
+        gap: 0;
+    }
+
+    .timeline-card {
+        border-left: 3px solid #0d6efd;
+        border-radius: 0 16px 16px 0;
+    }
+
+    .timeline-duration {
+        font-size: 0.78rem;
+    }
+}

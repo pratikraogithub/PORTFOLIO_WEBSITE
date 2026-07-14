@@ -1,6 +1,7 @@
 import React from "react";
 import { Container, Card, Badge } from "react-bootstrap";
 import { motion } from "framer-motion";
+import "../styles/Experience.css";
 
 const MotionCard = motion(Card);
 
@@ -34,68 +35,61 @@ function Experience() {
     ];
 
     return (
-        <section id="experience" className="py-5 bg-white w-100">
+        <section id="experience" className="experience-section w-100">
             <Container>
+                <div className="section-heading-wrap">
+                    <h2 className="section-title">Experience</h2>
+                    <div className="section-divider" />
+                </div>
 
-                <h2 className="text-center fw-bold mb-5">
-                    Experience
-                </h2>
-
-                {experiences.map((exp, index) => (
-                    <MotionCard
-                        key={index}
-                        className="mb-4 shadow-sm border-0 p-3"
-                        initial={{ opacity: 0, y: 40 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.5, delay: index * 0.2 }}
-                    >
-
-                        <Card.Body>
-
-                            {/* HEADER */}
-                            <div className="d-flex justify-content-between flex-wrap mb-2">
-
-                                <div>
-                                    <h5 className="fw-bold mb-1">
-                                        {exp.title}
-                                    </h5>
-
-                                    <p className="text-muted mb-0">
-                                        {exp.company}
-                                    </p>
-                                </div>
-
-                                <small className="text-muted">
-                                    {exp.duration}
-                                </small>
-
+                <div className="timeline mt-5">
+                    {experiences.map((exp, index) => (
+                        <div className="timeline-item" key={index}>
+                            <div className="timeline-marker">
+                                <div className="timeline-dot" />
+                                {index !== experiences.length - 1 && (
+                                    <div className="timeline-line" />
+                                )}
                             </div>
 
-                            {/* BULLETS */}
-                            <ul className="mt-3 text-muted">
-                                {exp.points.map((point, i) => (
-                                    <li key={i}>{point}</li>
-                                ))}
-                            </ul>
+                            <MotionCard
+                                className="timeline-card"
+                                initial={{ opacity: 0, y: 40 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 0.5, delay: index * 0.15 }}
+                            >
+                                <Card.Body>
+                                    {/* HEADER */}
+                                    <div className="timeline-header">
+                                        <div>
+                                            <h5 className="timeline-title">{exp.title}</h5>
+                                            <p className="timeline-company">{exp.company}</p>
+                                        </div>
 
-                            {/* TECH STACK */}
-                            <div className="mt-3">
-                                {exp.tech.map((t, i) => (
-                                    <Badge
-                                        key={i}
-                                        bg="secondary"
-                                        className="me-2 mb-2 px-2 py-1"
-                                    >
-                                        {t}
-                                    </Badge>
-                                ))}
-                            </div>
+                                        <span className="timeline-duration">{exp.duration}</span>
+                                    </div>
 
-                        </Card.Body>
-                    </MotionCard>
-                ))}
+                                    {/* BULLETS */}
+                                    <ul className="timeline-points">
+                                        {exp.points.map((point, i) => (
+                                            <li key={i}>{point}</li>
+                                        ))}
+                                    </ul>
 
+                                    {/* TECH STACK */}
+                                    <div className="timeline-tech-wrap">
+                                        {exp.tech.map((t, i) => (
+                                            <Badge key={i} className="timeline-tech-badge">
+                                                {t}
+                                            </Badge>
+                                        ))}
+                                    </div>
+                                </Card.Body>
+                            </MotionCard>
+                        </div>
+                    ))}
+                </div>
             </Container>
         </section>
     );

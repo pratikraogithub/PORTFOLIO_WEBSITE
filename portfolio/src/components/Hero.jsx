@@ -9,8 +9,12 @@ const MotionCol = motion(Col);
 
 function Hero() {
     return (
-        <section id="home" className="py-5 w-100 bg-light">
-            <Container>
+        <section id="home" className="hero-section w-100">
+            {/* Decorative background shapes */}
+            <div className="hero-blob hero-blob-1" />
+            <div className="hero-blob hero-blob-2" />
+
+            <Container className="position-relative">
                 <Row className="align-items-center">
 
                     {/* LEFT CONTENT */}
@@ -25,8 +29,8 @@ function Hero() {
                             👋 Welcome to my Portfolio
                         </div>
 
-                        <h1 className="display-4 fw-bold mt-3">
-                            Hi, I'm <span className="text-primary">Pratik Rao</span>
+                        <h1 className="hero-heading mt-3">
+                            Hi, I'm <span className="text-gradient">Pratik Rao</span>
                         </h1>
 
                         <TypeAnimation
@@ -41,7 +45,7 @@ function Hero() {
                             wrapper="h4"
                             speed={50}
                             repeat={Infinity}
-                            className="text-primary mt-3"
+                            className="hero-role mt-3"
                         />
 
                         <p className="hero-description">
@@ -51,10 +55,9 @@ function Hero() {
                             user-friendly applications.
                         </p>
 
-                        <div className="mt-4">
+                        <div className="mt-4 hero-cta-group">
                             <Button
-                                variant="primary"
-                                className="me-2 mb-2"
+                                className="btn-hero btn-hero-primary me-2 mb-2"
                                 href="/resume.pdf"
                                 target="_blank"
                             >
@@ -63,8 +66,7 @@ function Hero() {
                             </Button>
 
                             <Button
-                                variant="dark"
-                                className="me-2 mb-2"
+                                className="btn-hero btn-hero-dark me-2 mb-2"
                                 href="https://github.com/pratikraogithub"
                                 target="_blank"
                             >
@@ -73,8 +75,7 @@ function Hero() {
                             </Button>
 
                             <Button
-                                variant="outline-primary"
-                                className="mb-2"
+                                className="btn-hero btn-hero-outline mb-2"
                                 href="https://linkedin.com/in/pratik-rao-771656228"
                                 target="_blank"
                             >
@@ -82,18 +83,19 @@ function Hero() {
                                 LinkedIn
                             </Button>
                         </div>
-                        <Row className="mt-5 text-center hero-stats">
-                            <Col xs={4}>
+
+                        <Row className="mt-5 hero-stats g-0">
+                            <Col xs={4} className="hero-stat">
                                 <h3>5+</h3>
                                 <small>Projects</small>
                             </Col>
 
-                            <Col xs={4}>
+                            <Col xs={4} className="hero-stat hero-stat-divided">
                                 <h3>15+</h3>
                                 <small>Technologies</small>
                             </Col>
 
-                            <Col xs={4}>
+                            <Col xs={4} className="hero-stat">
                                 <h3>1+</h3>
                                 <small>Years Learning</small>
                             </Col>
@@ -102,22 +104,31 @@ function Hero() {
 
 
                     {/* RIGHT IMAGE */}
-
                     <MotionCol
                         md={6}
-                        className="text-center mt-4 mt-md-0"
+                        className="text-center mt-5 mt-md-0"
                         initial={{ opacity: 0, x: 50 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ duration: 0.8, delay: 0.3 }}
                     >
-                        <Image
-                            src="/images/profile.png"
-                            roundedCircle
-                            fluid
-                            className="profile-image"
-                        />
+                        <motion.div
+                            className="profile-image-wrapper"
+                            animate={{ y: [0, -14, 0] }}
+                            transition={{
+                                duration: 4,
+                                repeat: Infinity,
+                                ease: "easeInOut",
+                            }}
+                        >
+                            <div className="profile-ring" />
+                            <Image
+                                src="/public/profile.png"
+                                roundedCircle
+                                fluid
+                                className="profile-image"
+                            />
+                        </motion.div>
                     </MotionCol>
-
 
                 </Row>
             </Container>
