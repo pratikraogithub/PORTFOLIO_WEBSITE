@@ -122,7 +122,7 @@ function Hero() {
                         >
                             <div className="profile-ring" />
                             <Image
-                                src="/public/profile.png"
+                                src="/public/Portfolio profile.png"
                                 roundedCircle
                                 fluid
                                 className="profile-image"
